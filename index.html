@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CUBE VR — Сертификаты</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --border: #e5e7eb;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .club-switch {
+      display: flex;
+      background: #e5e7eb;
+      padding: 3px;
+      border-radius: 10px;
+      flex: 1;
+    }
+
+    .club-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .club-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+    }
+
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+
+    .cert-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cert-code {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .badge-stock { background: #dcfce7; color: #166534; }
+    .badge-sold { background: #dbeafe; color: #1e40af; }
+    .badge-used { background: #f3f4f6; color: #4b5563; }
+
+    .cert-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .cert-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-secondary { background: #e5e7eb; color: var(--text); }
+    .btn-sm { padding: 7px 10px; font-size: 12px; width: auto; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .code-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .code-row input {
+      flex: 1;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 12px;
+      right: 12px;
+      background: #111827;
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 999;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,.2);
+    }
+
+    .toast.error { background: var(--danger); }
+    .toast.ok { background: var(--success); }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 12px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="club-switch" id="clubSwitch">
+      <button class="club-btn active" data-club="vinnytsia" onclick="selectClub('vinnytsia')">Винница</button>
+      <button class="club-btn" data-club="zhytomyr" onclick="selectClub('zhytomyr')">Житомир</button>
+    </div>
+    <button class="icon-btn" onclick="loadData()">↻</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">На складе</div>
+      <div class="stat-val" id="statStock">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Продано</div>
+      <div class="stat-val" id="statSold">0</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabStock" onclick="switchTab('stock')">На складе</button>
+    <button class="tab-btn" id="tabSold" onclick="switchTab('sold')">Проданные</button>
+    <button class="tab-btn" id="tabAction" onclick="switchTab('action')">Продажа / Погас.</button>
+  </div>
+
+  <div id="viewList">
+    <input class="search-box" id="searchInput" placeholder="Поиск по коду, имени, телефону или email..." oninput="renderList()" />
+    <div id="listContainer"></div>
+  </div>
+
+  <div id="viewAction" style="display:none;">
+    <div class="panel">
+      <h3 style="margin:0 0 10px 0; font-size:16px;">Оформить продажу</h3>
+
+      <div class="field">
+        <label>Акция / тип продажи</label>
+        <select id="sellPromo">
+          <option value="обычный">Обычный (поштучно)</option>
+          <option value="2/1">Акция 2/1 (на одного клиента)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Коды сертификатов (можно сколько угодно: 1, 2, 3, 5+)</label>
+        <div id="sellCodesList"></div>
+        <div style="display:flex; gap:6px; margin-top:6px;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="addSellCodeRow('')">+ Добавить код</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="scanQrForSell()">📷 Сканировать QR</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Имя клиента</label>
+        <input id="clientName" placeholder="Например: Олена Коваль" />
+      </div>
+
+      <div class="field">
+        <label>Телефон клиента</label>
+        <input id="clientPhone" placeholder="380..." />
+      </div>
+
+      <div class="field">
+        <label>Email (если электронный сертификат)</label>
+        <input id="clientEmail" placeholder="client@example.com" />
+      </div>
+
+      <button class="btn btn-success" onclick="submitSale()">Провести продажу</button>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin:0 0 10px 0; font-size:16px;">Погасить / Обнулить сертификат</h3>
+      <div class="code-row">
+        <input id="redeemCode" placeholder="Код сертификата (например: 34b4)" />
+        <button type="button" class="btn btn-primary btn-sm" onclick="scanQrForRedeem()">📷 QR</button>
+      </div>
+      <button class="btn btn-danger" onclick="submitRedeem()">Погасить и обнулить</button>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin:0 0 10px 0; font-size:16px;">Добавить новый сертификат</h3>
+      <div class="field">
+        <label>Тип</label>
+        <select id="newCertType">
+          <option value="физ">Физический (на склад)</option>
+          <option value="электр">Электронный</option>
+        </select>
+      </div>
+      <div class="code-row">
+        <input id="newCertCode" placeholder="4-значный код (например: 9a2c)" />
+        <button type="button" class="btn btn-primary btn-sm" onclick="scanQrForNew()">📷 QR</button>
+      </div>
+      <button class="btn btn-secondary" onclick="submitAddStock()">Добавить в базу</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwp9uo1OUzGYG2g5sBeMmfUQm5h6Rk_ZUsjGSNbJfqJfaqqGxpjzFuw47FrGHtymhc/exec';
+
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const telegramId = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id)
+      ? String(tg.initDataUnsafe.user.id)
+      : '100200301';
+
+    let currentUser = null;
+    let currentClub = 'vinnytsia';
+    let currentTab = 'stock';
+    let certificates = [];
+
+    function showToast(msg, type = 'ok') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast ' + type;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+    }
+
+    function normalizeCode(raw) {
+      if (!raw) return '';
+      const cleaned = String(raw).trim();
+      const parts = cleaned.split('/').filter(Boolean);
+      return (parts.length > 1 && cleaned.startsWith('http') ? parts[parts.length - 1] : cleaned).trim();
+    }
+
+    function selectClub(club) {
+      if (currentUser && currentUser.role !== 'owner' && currentUser.role !== club) {
+        showToast('Вам доступен только ваш клуб', 'error');
+        return;
+      }
+      currentClub = club;
+      document.querySelectorAll('.club-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.club === club);
+      });
+      updateStatsAndList();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('tabStock').classList.toggle('active', tab === 'stock');
+      document.getElementById('tabSold').classList.toggle('active', tab === 'sold');
+      document.getElementById('tabAction').classList.toggle('active', tab === 'action');
+
+      document.getElementById('viewList').style.display = tab === 'action' ? 'none' : 'block';
+      document.getElementById('viewAction').style.display = tab === 'action' ? 'block' : 'none';
+
+      if (tab !== 'action') renderList();
+    }
+
+    async function loadData() {
+      try {
+        const url = `${API_URL}?action=init&telegramId=${encodeURIComponent(telegramId)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data.ok) {
+          showToast(data.error || 'Ошибка загрузки', 'error');
+          return;
+        }
+        currentUser = data.user;
+        certificates = data.certificates || [];
+
+        if (currentUser.role !== 'owner') {
+          currentClub = currentUser.role;
+          document.querySelectorAll('.club-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.club === currentClub);
+            btn.disabled = btn.dataset.club !== currentClub;
+          });
+        }
+
+        updateStatsAndList();
+      } catch (e) {
+        showToast('Ошибка сети при загрузке таблицы', 'error');
+      }
+    }
+
+    function updateStatsAndList() {
+      const clubCerts = certificates.filter(c => c.club === currentClub);
+      const stockCount = clubCerts.filter(c => c.state === 'на складе').length;
+      const soldCount = clubCerts.filter(c => c.state === 'продан').length;
+
+      document.getElementById('statStock').textContent = stockCount;
+      document.getElementById('statSold').textContent = soldCount;
+      renderList();
+    }
+
+    function renderList() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const targetState = currentTab === 'stock' ? 'на складе' : 'продан';
+
+      const filtered = certificates.filter(c => {
+        if (c.club !== currentClub) return false;
+        if (c.state !== targetState) return false;
+        if (!q) return true;
+        return [c.code, c.clientName, c.clientPhone, c.clientEmail, c.type]
+          .some(v => String(v || '').toLowerCase().includes(q));
+      });
+
+      const container = document.getElementById('listContainer');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty">Сертификатов в разделе «${targetState}» не найдено</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(c => {
+        const badgeClass = c.state === 'на складе' ? 'badge-stock' : (c.state === 'продан' ? 'badge-sold' : 'badge-used');
+        return `
+          <div class="cert-card">
+            <div class="cert-head">
+              <span class="cert-code">${escapeHtml(c.code)} <small style="color:var(--muted);font-weight:500;">(${escapeHtml(c.type)})</small></span>
+              <span class="badge ${badgeClass}">${escapeHtml(c.state)}</span>
+            </div>
+            <div class="cert-meta">
+              ${c.state === 'продан' ? `
+                Клиент: <b>${escapeHtml(c.clientName || '—')}</b> · ${escapeHtml(c.clientPhone || '—')}<br>
+                ${c.clientEmail ? `Email: ${escapeHtml(c.clientEmail)}<br>` : ''}
+                Продажа: ${escapeHtml(c.soldAt)} · Действует до: <b>${escapeHtml(c.expiresAt)}</b> · Акция: ${escapeHtml(c.promo || 'обычный')}<br>
+              ` : ''}
+              Продаж всего: ${c.saleCount || 0}
+            </div>
+            ${c.state === 'продан' ? `
+              <div class="cert-actions">
+                <button class="btn btn-danger btn-sm" onclick="quickRedeem('${escapeHtml(c.code)}')">Погасить / Обнулить</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addSellCodeRow(val = '') {
+      const wrap = document.getElementById('sellCodesList');
+      const div = document.createElement('div');
+      div.className = 'code-row';
+      div.innerHTML = `
+        <input type="text" class="sell-code-input" value="${escapeHtml(val)}" placeholder="Код сертификата" />
+        <button type="button" class="btn btn-secondary btn-sm" onclick="this.parentElement.remove()">✕</button>
+      `;
+      wrap.appendChild(div);
+    }
+
+    function scanQrCode(callback) {
+      if (tg && typeof tg.showScanQrPopup === 'function') {
+        tg.showScanQrPopup({ text: 'Наведите камеру на QR-код сертификата' }, (text) => {
+          if (tg.closeScanQrPopup) tg.closeScanQrPopup();
+          callback(normalizeCode(text));
+          return true;
+        });
+      } else {
+        const manual = prompt('QR-сканер Telegram доступен в приложении телефона. Введите код вручную:');
+        if (manual) callback(normalizeCode(manual));
+      }
+    }
+
+    function scanQrForSell() {
+      scanQrCode((code) => {
+        if (!code) return;
+        const inputs = Array.from(document.querySelectorAll('.sell-code-input'));
+        const emptyInput = inputs.find(i => !i.value.trim());
+        if (emptyInput) {
+          emptyInput.value = code;
+        } else {
+          addSellCodeRow(code);
+        }
+        showToast(`Считан код: ${code}`);
+      });
+    }
+
+    function scanQrForRedeem() {
+      scanQrCode((code) => {
+        if (!code) return;
+        document.getElementById('redeemCode').value = code;
+        showToast(`Считан код: ${code}`);
+      });
+    }
+
+    function scanQrForNew() {
+      scanQrCode((code) => {
+        if (!code) return;
+        document.getElementById('newCertCode').value = code;
+        showToast(`Считан код: ${code}`);
+      });
+    }
+
+    async function postAction(payload) {
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ ...payload, telegramId })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          showToast(data.error || 'Ошибка операции', 'error');
+          return false;
+        }
+        showToast(data.message || 'Готово', 'ok');
+        await loadData();
+        return true;
+      } catch (e) {
+        showToast('Ошибка отправки запроса', 'error');
+        return false;
+      }
+    }
+
+    async function submitSale() {
+      const codes = Array.from(document.querySelectorAll('.sell-code-input'))
+        .map(i => normalizeCode(i.value))
+        .filter(Boolean);
+      const promo = document.getElementById('sellPromo').value;
+      const clientName = document.getElementById('clientName').value.trim();
+      const clientPhone = document.getElementById('clientPhone').value.trim();
+      const clientEmail = document.getElementById('clientEmail').value.trim();
+
+      if (!codes.length) {
+        showToast('Добавьте хотя бы один код сертификата', 'error');
+        return;
+      }
+
+      const ok = await postAction({
+        action: 'sell',
+        club: currentClub,
+        codes,
+        promo,
+        clientName,
+        clientPhone,
+        clientEmail
+      });
+
+      if (ok) {
+        document.getElementById('sellCodesList').innerHTML = '';
+        addSellCodeRow('');
+        document.getElementById('clientName').value = '';
+        document.getElementById('clientPhone').value = '';
+        document.getElementById('clientEmail').value = '';
+      }
+    }
+
+    async function submitRedeem() {
+      const code = normalizeCode(document.getElementById('redeemCode').value);
+      if (!code) {
+        showToast('Введите или отсканируйте код сертификата', 'error');
+        return;
+      }
+      const ok = await postAction({ action: 'redeem', club: currentClub, code });
+      if (ok) document.getElementById('redeemCode').value = '';
+    }
+
+    async function quickRedeem(code) {
+      if (!confirm(`Погасить и обнулить сертификат ${code}?`)) return;
+      await postAction({ action: 'redeem', club: currentClub, code });
+    }
+
+    async function submitAddStock() {
+      const code = normalizeCode(document.getElementById('newCertCode').value);
+      const type = document.getElementById('newCertType').value;
+      if (!code) {
+        showToast('Введите код сертификата', 'error');
+        return;
+      }
+      const ok = await postAction({ action: 'add_stock', club: currentClub, code, type });
+      if (ok) document.getElementById('newCertCode').value = '';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    addSellCodeRow('');
+    loadData();
+  </script>
+</body>
+</html>
