@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CUBE VR — Сертификаты</title>
+  <title>CUBE VR — Сертифікати</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #f4f5f7;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --success: #16a34a;
-      --warning: #d97706;
-      --danger: #dc2626;
-      --border: #e5e7eb;
+      --bg: #07090d;
+      --card: #111622;
+      --card-2: #182030;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --primary: #3b82f6;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: #232d42;
       --radius: 12px;
     }
 
@@ -27,7 +27,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 96px;
     }
 
     .topbar {
@@ -35,43 +35,50 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .club-switch {
-      display: flex;
-      background: #e5e7eb;
-      padding: 3px;
+    .club-select {
+      flex: 1;
+      padding: 9px 11px;
       border-radius: 10px;
-      flex: 1;
-    }
-
-    .club-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 7px 10px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      color: var(--muted);
-    }
-
-    .club-btn.active {
+      border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+      font-size: 13px;
+      font-weight: 600;
     }
 
     .icon-btn {
       border: 1px solid var(--border);
       background: var(--card);
+      color: var(--text);
       border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 13px;
+      padding: 8px 12px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .role-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .role-pill {
+      background: rgba(59, 130, 246, 0.18);
+      color: #60a5fa;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
     }
 
     .stats {
@@ -89,19 +96,19 @@
     }
 
     .stat-label { font-size: 12px; color: var(--muted); }
-    .stat-val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+    .stat-val { font-size: 20px; font-weight: 700; margin-top: 2px; color: var(--text); }
 
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .tab-btn {
       border: 1px solid var(--border);
       background: var(--card);
-      padding: 9px 6px;
+      padding: 10px 6px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
@@ -111,18 +118,56 @@
 
     .tab-btn.active {
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
       border-color: var(--primary);
     }
 
+    .search-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
     .search-box {
-      width: 100%;
+      flex: 1;
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
+      color: var(--text);
       font-size: 14px;
+    }
+
+    .search-box::placeholder { color: var(--muted); }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .filter-chip.expired-chip.active {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
     }
 
     .cert-card {
@@ -130,7 +175,12 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 12px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cert-card.expired-card {
+      border-color: rgba(239, 68, 68, 0.65);
+      background: rgba(239, 68, 68, 0.06);
     }
 
     .cert-head {
@@ -141,9 +191,32 @@
     }
 
     .cert-code {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
+      color: var(--text);
+    }
+
+    .bundle-item {
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    .bundle-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .badge-group {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     .badge {
@@ -154,21 +227,24 @@
       text-transform: uppercase;
     }
 
-    .badge-stock { background: #dcfce7; color: #166534; }
-    .badge-sold { background: #dbeafe; color: #1e40af; }
-    .badge-used { background: #f3f4f6; color: #4b5563; }
+    .badge-stock { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+    .badge-sold { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+    .badge-expired { background: rgba(239, 68, 68, 0.22); color: #f87171; }
 
     .cert-meta {
       font-size: 12px;
       color: var(--muted);
       margin-top: 6px;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
+    .cert-meta b { color: var(--text); }
+
     .cert-actions {
-      margin-top: 10px;
+      margin-top: 8px;
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -181,11 +257,17 @@
       width: 100%;
     }
 
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-success { background: var(--success); color: #fff; }
+    .btn-success { background: var(--success); color: #05170c; }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-secondary { background: #e5e7eb; color: var(--text); }
-    .btn-sm { padding: 7px 10px; font-size: 12px; width: auto; }
+    .btn-warning { background: var(--warning); color: #1a1000; }
+    .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; width: auto; }
 
     .panel {
       background: var(--card);
@@ -193,6 +275,12 @@
       border-radius: var(--radius);
       padding: 14px;
       margin-bottom: 12px;
+    }
+
+    .panel h3 {
+      margin: 0 0 10px 0;
+      font-size: 16px;
+      color: var(--text);
     }
 
     .field { margin-bottom: 10px; }
@@ -210,8 +298,11 @@
       border: 1px solid var(--border);
       border-radius: 9px;
       font-size: 14px;
-      background: #fff;
+      background: var(--card-2);
+      color: var(--text);
     }
+
+    .field input::placeholder { color: var(--muted); }
 
     .code-row {
       display: flex;
@@ -225,26 +316,82 @@
       border: 1px solid var(--border);
       border-radius: 9px;
       font-size: 14px;
+      background: var(--card-2);
+      color: var(--text);
     }
+
+    .code-row input::placeholder { color: var(--muted); }
+
+    .hint-box {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .choice-btn:hover { border-color: var(--primary); }
 
     .toast {
       position: fixed;
       bottom: 16px;
       left: 12px;
       right: 12px;
-      background: #111827;
+      background: #1f2937;
       color: #fff;
       padding: 12px 14px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 500;
-      z-index: 999;
+      z-index: 1100;
       display: none;
-      box-shadow: 0 6px 20px rgba(0,0,0,.2);
+      box-shadow: 0 8px 24px rgba(0,0,0,.55);
+      border: 1px solid rgba(255,255,255,0.12);
     }
 
-    .toast.error { background: var(--danger); }
-    .toast.ok { background: var(--success); }
+    .toast.error { background: #7f1d1d; border-color: #ef4444; }
+    .toast.ok { background: #14532d; border-color: #22c55e; }
 
     .empty {
       text-align: center;
@@ -257,16 +404,23 @@
 <body>
 
   <div class="topbar">
-    <div class="club-switch" id="clubSwitch">
-      <button class="club-btn active" data-club="vinnytsia" onclick="selectClub('vinnytsia')">Винница</button>
-      <button class="club-btn" data-club="zhytomyr" onclick="selectClub('zhytomyr')">Житомир</button>
-    </div>
-    <button class="icon-btn" onclick="loadData()">↻</button>
+    <select class="club-select" id="clubSelect" onchange="selectClub(this.value)">
+      <option value="vinnytsia">Вінниця</option>
+      <option value="zhytomyr">Житомир</option>
+      <option value="dnipro">Дніпро</option>
+      <option value="kyiv">Київ</option>
+    </select>
+    <button class="icon-btn" onclick="loadData()" title="Оновити">↻</button>
+  </div>
+
+  <div class="role-bar">
+    <span id="userLabel">Завантаження...</span>
+    <span class="role-pill" id="roleBadge">—</span>
   </div>
 
   <div class="stats">
     <div class="stat-card">
-      <div class="stat-label">На складе</div>
+      <div class="stat-label">На складі</div>
       <div class="stat-val" id="statStock">0</div>
     </div>
     <div class="stat-card">
@@ -276,90 +430,187 @@
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" id="tabStock" onclick="switchTab('stock')">На складе</button>
-    <button class="tab-btn" id="tabSold" onclick="switchTab('sold')">Проданные</button>
-    <button class="tab-btn" id="tabAction" onclick="switchTab('action')">Продажа / Погас.</button>
+    <button class="tab-btn active" id="tabSell" onclick="switchTab('sell')">Продати</button>
+    <button class="tab-btn" id="tabSold" onclick="switchTab('sold')">Продажі</button>
+    <button class="tab-btn" id="tabStock" onclick="switchTab('stock')">Склад</button>
   </div>
 
-  <div id="viewList">
-    <input class="search-box" id="searchInput" placeholder="Поиск по коду, имени, телефону или email..." oninput="renderList()" />
-    <div id="listContainer"></div>
-  </div>
-
-  <div id="viewAction" style="display:none;">
+  <div id="viewSell">
     <div class="panel">
-      <h3 style="margin:0 0 10px 0; font-size:16px;">Оформить продажу</h3>
-
-      <div class="field">
-        <label>Акция / тип продажи</label>
-        <select id="sellPromo">
-          <option value="обычный">Обычный (поштучно)</option>
-          <option value="2/1">Акция 2/1 (на одного клиента)</option>
-        </select>
+      <h3>Оформити продаж</h3>
+      <div class="hint-box" id="sellHint">
+        Для перенесення старих продажів: проведіть продаж тут, а потім натисніть <b>«Редагувати»</b> на картці (доступно для <b>Франчайзі</b> та <b>Повний доступ</b>) і виставте потрібні дати.
       </div>
 
-      <div class="field">
-        <label>Коды сертификатов (можно сколько угодно: 1, 2, 3, 5+)</label>
-        <div id="sellCodesList"></div>
-        <div style="display:flex; gap:6px; margin-top:6px;">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="addSellCodeRow('')">+ Добавить код</button>
-          <button type="button" class="btn btn-primary btn-sm" onclick="scanQrForSell()">📷 Сканировать QR</button>
+      <div class="field" id="ccTypeNote" style="display:none;">
+        <div class="hint-box">
+          Роль <b>КЦ</b>: доступний лише продаж <b>електронних (електр)</b> сертифікатів.
         </div>
       </div>
 
       <div class="field">
-        <label>Имя клиента</label>
-        <input id="clientName" placeholder="Например: Олена Коваль" />
+        <label>Акція / тип продажу</label>
+        <select id="sellPromo">
+          <option value="обычный">Звичайний (поштучно)</option>
+          <option value="2/1">Акція 2/1 (на одного клієнта, без ліміту)</option>
+        </select>
       </div>
 
       <div class="field">
-        <label>Телефон клиента</label>
-        <input id="clientPhone" placeholder="380..." />
+        <label>Коди сертифікатів (можна 1, 2, 3, 5+)</label>
+        <div id="sellCodesList"></div>
+        <div style="display:flex; gap:6px; margin-top:6px;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="addSellCodeRow('')">+ Додати код</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="scanQrForSell()">📷 Сканувати QR</button>
+        </div>
       </div>
 
       <div class="field">
-        <label>Email (если электронный сертификат)</label>
+        <label>Ім'я клієнта</label>
+        <input id="clientName" placeholder="Наприклад: Олена Коваль" />
+      </div>
+
+      <div class="field">
+        <label>Телефон клієнта (автоматично приводиться до 380...)</label>
+        <input id="clientPhone" placeholder="380..." oninput="formatPhoneInput(this)" />
+      </div>
+
+      <div class="field">
+        <label>Email (для електронного сертифіката)</label>
         <input id="clientEmail" placeholder="client@example.com" />
       </div>
 
-      <button class="btn btn-success" onclick="submitSale()">Провести продажу</button>
+      <button class="btn btn-success" id="btnSellSubmit" onclick="submitSale()">Провести продаж</button>
     </div>
 
-    <div class="panel">
-      <h3 style="margin:0 0 10px 0; font-size:16px;">Погасить / Обнулить сертификат</h3>
+    <div class="panel" id="redeemPanel">
+      <h3>Погасити / Анулювати сертифікат</h3>
+      <div class="hint-box">
+        Фізичний повертається <b>на склад</b> (дані обнуляються). Електронний після погашення <b>видаляється із системи</b>. Прострочені блокуються з помилкою. Якщо є і <b>фіз</b>, і <b>електр</b> з однаковим кодом — з'явиться вибір.
+      </div>
       <div class="code-row">
-        <input id="redeemCode" placeholder="Код сертификата (например: 34b4)" />
+        <input id="redeemCode" placeholder="Код сертифіката (наприклад: 34b4)" />
         <button type="button" class="btn btn-primary btn-sm" onclick="scanQrForRedeem()">📷 QR</button>
       </div>
-      <button class="btn btn-danger" onclick="submitRedeem()">Погасить и обнулить</button>
+      <button class="btn btn-danger" id="btnRedeemSubmit" onclick="submitRedeem()">Погасити / Анулювати</button>
     </div>
 
-    <div class="panel">
-      <h3 style="margin:0 0 10px 0; font-size:16px;">Добавить новый сертификат</h3>
+    <div class="panel" id="addStockPanel">
+      <h3>Додати новий сертифікат у базу</h3>
       <div class="field">
-        <label>Тип</label>
+        <label>Тип сертифіката</label>
         <select id="newCertType">
-          <option value="физ">Физический (на склад)</option>
-          <option value="электр">Электронный</option>
+          <option value="физ">Фізичний (на склад)</option>
+          <option value="электр">Електронний</option>
         </select>
       </div>
       <div class="code-row">
-        <input id="newCertCode" placeholder="4-значный код (например: 9a2c)" />
+        <input id="newCertCode" placeholder="Код (наприклад: 9a2c)" />
         <button type="button" class="btn btn-primary btn-sm" onclick="scanQrForNew()">📷 QR</button>
       </div>
-      <button class="btn btn-secondary" onclick="submitAddStock()">Добавить в базу</button>
+      <button class="btn btn-secondary" id="btnAddStockSubmit" onclick="submitAddStock()">Додати сертифікат</button>
+    </div>
+  </div>
+
+  <div id="viewList" style="display:none;">
+    <div class="search-row">
+      <input class="search-box" id="searchInput" placeholder="Пошук за кодом, ім'ям, телефоном або email..." oninput="renderList()" />
+      <button type="button" class="btn btn-primary btn-sm" onclick="scanQrForSearch()">📷 QR</button>
+    </div>
+
+    <div class="filter-bar" id="soldFilterBar" style="display:none;">
+      <button type="button" class="filter-chip active" id="chipAll" onclick="setSoldFilter('all')">Усі</button>
+      <button type="button" class="filter-chip" id="chipActive" onclick="setSoldFilter('active')">Активні</button>
+      <button type="button" class="filter-chip expired-chip" id="chipExpired" onclick="setSoldFilter('expired')">Прострочені (<span id="expiredCount">0</span>)</button>
+    </div>
+
+    <div id="listContainer"></div>
+  </div>
+
+  <div class="modal-backdrop" id="typeChoiceModal">
+    <div class="modal-card">
+      <h3 id="choiceTitle">Оберіть сертифікат</h3>
+      <p style="font-size:12px; color:var(--muted); margin-top:0;">Знайдено сертифікати з однаковим кодом. Який саме погасити/анулювати?</p>
+      <div id="choiceButtons"></div>
+      <button type="button" class="btn btn-secondary" onclick="closeChoiceModal()">Скасувати</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-card">
+      <h3 id="editTitle">Редагувати сертифікат</h3>
+      <input type="hidden" id="editRowNum" />
+      <input type="hidden" id="editClub" />
+
+      <div class="field">
+        <label>Статус</label>
+        <select id="editState">
+          <option value="на складе">на складе</option>
+          <option value="продан">продан</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Дата продажу (SoldAt, РРРР-ММ-ДД)</label>
+        <input id="editSoldAt" placeholder="2026-12-22" />
+      </div>
+      <div class="field">
+        <label>Діє до (ExpiresAt, РРРР-ММ-ДД)</label>
+        <input id="editExpiresAt" placeholder="2027-12-22" />
+      </div>
+      <div class="field">
+        <label>Акція</label>
+        <select id="editPromo">
+          <option value="обычный">обычный</option>
+          <option value="2/1">2/1</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Ім'я клієнта</label>
+        <input id="editClientName" />
+      </div>
+      <div class="field">
+        <label>Телефон клієнта (380...)</label>
+        <input id="editClientPhone" oninput="formatPhoneInput(this)" />
+      </div>
+      <div class="field">
+        <label>Email клієнта</label>
+        <input id="editClientEmail" />
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-success" id="btnEditSave" onclick="saveEditCert()">Зберегти</button>
+        <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Скасувати</button>
+      </div>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
+    // Налаштування підключення та довідники
     const API_URL = 'https://script.google.com/macros/s/AKfycbwp9uo1OUzGYG2g5sBeMmfUQm5h6Rk_ZUsjGSNbJfqJfaqqGxpjzFuw47FrGHtymhc/exec';
 
+    const CLUB_NAMES = {
+      vinnytsia: 'Вінниця',
+      zhytomyr: 'Житомир',
+      dnipro: 'Дніпро',
+      kyiv: 'Київ'
+    };
+
+    const ROLE_LABELS = {
+      owner: 'Повний доступ',
+      admin: 'Адміністратор',
+      cc: 'КЦ',
+      franchisee: 'Франчайзі'
+    };
+
+    // Ініціалізація Telegram WebApp та чорної теми
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
       tg.ready();
       tg.expand();
+      if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#07090d');
+      if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#07090d');
     }
 
     const telegramId = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id)
@@ -368,18 +619,80 @@
 
     let currentUser = null;
     let currentClub = 'vinnytsia';
-    let currentTab = 'stock';
+    let currentTab = 'sell';
+    let soldFilter = 'all';
     let certificates = [];
+    let isSubmitting = false;
 
+    // Форматування телефону до 380...
+    function normalizePhone380(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('380') && digits.length >= 12) return digits.slice(0, 12);
+      if (digits.startsWith('80') && digits.length >= 11) return ('3' + digits).slice(0, 12);
+      if (digits.startsWith('0') && digits.length >= 10) return ('38' + digits).slice(0, 12);
+      if (digits.length === 9) return '380' + digits;
+      return ('380' + digits.replace(/^380|^0+/, '')).slice(0, 12);
+    }
+
+    function formatPhoneInput(input) {
+      const digits = String(input.value || '').replace(/\D/g, '');
+      if (!digits) {
+        input.value = '';
+        return;
+      }
+      if (digits.startsWith('380')) input.value = digits.slice(0, 12);
+      else if (digits.startsWith('80')) input.value = ('3' + digits).slice(0, 12);
+      else if (digits.startsWith('0')) input.value = ('38' + digits).slice(0, 12);
+      else input.value = ('380' + digits.replace(/^380|^0+/, '')).slice(0, 12);
+    }
+
+    // Скорочене форматування дат (ДД.ММ.РРРР та інтервал ДД.ММ.РРРР-ДД.ММ.РРРР)
+    function formatShortDate(val) {
+      if (!val) return '';
+      const str = String(val).trim();
+      const isoMatch = str.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+      if (isoMatch) {
+        const dd = String(isoMatch[3]).padStart(2, '0');
+        const mm = String(isoMatch[2]).padStart(2, '0');
+        const yyyy = isoMatch[1];
+        return `${dd}.${mm}.${yyyy}`;
+      }
+      const dmyMatch = str.match(/^(\d{1,2})[-./](\d{1,2})[-./](\d{4})/);
+      if (dmyMatch) {
+        const dd = String(dmyMatch[1]).padStart(2, '0');
+        const mm = String(dmyMatch[2]).padStart(2, '0');
+        const yyyy = dmyMatch[3];
+        return `${dd}.${mm}.${yyyy}`;
+      }
+      const parsed = new Date(str);
+      if (!isNaN(parsed.getTime())) {
+        const dd = String(parsed.getDate()).padStart(2, '0');
+        const mm = String(parsed.getMonth() + 1).padStart(2, '0');
+        const yyyy = parsed.getFullYear();
+        return `${dd}.${mm}.${yyyy}`;
+      }
+      return str;
+    }
+
+    function formatDateRange(soldAt, expiresAt) {
+      const s = formatShortDate(soldAt);
+      const e = formatShortDate(expiresAt);
+      if (s && e) return `${s}-${e}`;
+      return s || e || '—';
+    }
+
+     // Спливаючі сповіщення
     function showToast(msg, type = 'ok') {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.className = 'toast ' + type;
       el.style.display = 'block';
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 4200);
     }
 
+    // Очищення коду сертифіката (з тексту або QR-посилання)
     function normalizeCode(raw) {
       if (!raw) return '';
       const cleaned = String(raw).trim();
@@ -387,73 +700,223 @@
       return (parts.length > 1 && cleaned.startsWith('http') ? parts[parts.length - 1] : cleaned).trim();
     }
 
+    // Блокування/розблокування кнопок на час запиту (захист від подвійного натискання)
+    function setBusy(busy, btnId, busyText) {
+      isSubmitting = busy;
+      const ids = ['btnSellSubmit', 'btnRedeemSubmit', 'btnAddStockSubmit', 'btnEditSave'];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (busy) {
+          if (!el.dataset.origText) el.dataset.origText = el.textContent;
+          el.disabled = true;
+          if (id === btnId && busyText) el.textContent = busyText;
+        } else {
+          el.disabled = false;
+          if (el.dataset.origText) el.textContent = el.dataset.origText;
+        }
+      });
+    }
+
+    // Навігація: вибір клубу та перемикання вкладок
     function selectClub(club) {
-      if (currentUser && currentUser.role !== 'owner' && currentUser.role !== club) {
-        showToast('Вам доступен только ваш клуб', 'error');
+      if (currentUser && currentUser.role !== 'owner' && !(currentUser.clubs || []).includes(club)) {
+        showToast('Вам доступний лише ваш клуб', 'error');
+        document.getElementById('clubSelect').value = currentClub;
         return;
       }
       currentClub = club;
-      document.querySelectorAll('.club-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.club === club);
-      });
+      document.getElementById('clubSelect').value = club;
       updateStatsAndList();
     }
 
     function switchTab(tab) {
       currentTab = tab;
-      document.getElementById('tabStock').classList.toggle('active', tab === 'stock');
+      document.getElementById('tabSell').classList.toggle('active', tab === 'sell');
       document.getElementById('tabSold').classList.toggle('active', tab === 'sold');
-      document.getElementById('tabAction').classList.toggle('active', tab === 'action');
+      document.getElementById('tabStock').classList.toggle('active', tab === 'stock');
 
-      document.getElementById('viewList').style.display = tab === 'action' ? 'none' : 'block';
-      document.getElementById('viewAction').style.display = tab === 'action' ? 'block' : 'none';
+      document.getElementById('viewSell').style.display = tab === 'sell' ? 'block' : 'none';
+      document.getElementById('viewList').style.display = tab === 'sell' ? 'none' : 'block';
+      document.getElementById('soldFilterBar').style.display = tab === 'sold' ? 'flex' : 'none';
 
-      if (tab !== 'action') renderList();
+      if (tab !== 'sell') renderList();
     }
 
+    function setSoldFilter(filter) {
+      soldFilter = filter;
+      document.getElementById('chipAll').classList.toggle('active', filter === 'all');
+      document.getElementById('chipActive').classList.toggle('active', filter === 'active');
+      document.getElementById('chipExpired').classList.toggle('active', filter === 'expired');
+      renderList();
+    }
+
+    // Застосування прав ролі в інтерфейсі
+    function applyRolePermissions() {
+      if (!currentUser) return;
+      const role = currentUser.role;
+      const allowedClubs = role === 'owner' ? Object.keys(CLUB_NAMES) : (currentUser.clubs || ['vinnytsia']);
+
+      const selectEl = document.getElementById('clubSelect');
+      Array.from(selectEl.options).forEach(opt => {
+        opt.disabled = !allowedClubs.includes(opt.value);
+      });
+
+      if (!allowedClubs.includes(currentClub)) {
+        currentClub = allowedClubs[0] || 'vinnytsia';
+      }
+      selectEl.value = currentClub;
+
+      document.getElementById('userLabel').textContent = currentUser.name ? `${currentUser.name} (ID ${currentUser.telegramId})` : `ID ${currentUser.telegramId}`;
+      document.getElementById('roleBadge').textContent = ROLE_LABELS[role] || role;
+
+      const isCC = role === 'cc';
+      document.getElementById('ccTypeNote').style.display = isCC ? 'block' : 'none';
+      document.getElementById('redeemPanel').style.display = isCC ? 'none' : 'block';
+      document.getElementById('addStockPanel').style.display = isCC ? 'none' : 'block';
+    }
+
+    // Завантаження даних з Google Apps Script
     async function loadData() {
       try {
         const url = `${API_URL}?action=init&telegramId=${encodeURIComponent(telegramId)}`;
         const res = await fetch(url);
         const data = await res.json();
         if (!data.ok) {
-          showToast(data.error || 'Ошибка загрузки', 'error');
+          showToast(data.error || 'Помилка завантаження', 'error');
           return;
         }
         currentUser = data.user;
         certificates = data.certificates || [];
 
-        if (currentUser.role !== 'owner') {
-          currentClub = currentUser.role;
-          document.querySelectorAll('.club-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.club === currentClub);
-            btn.disabled = btn.dataset.club !== currentClub;
-          });
-        }
-
+        applyRolePermissions();
         updateStatsAndList();
       } catch (e) {
-        showToast('Ошибка сети при загрузке таблицы', 'error');
+        showToast('Помилка мережі при завантаженні таблиці', 'error');
       }
     }
 
+    // Оновлення лічильників "На складе" / "Продано" / "Прострочені" та списку
     function updateStatsAndList() {
       const clubCerts = certificates.filter(c => c.club === currentClub);
       const stockCount = clubCerts.filter(c => c.state === 'на складе').length;
-      const soldCount = clubCerts.filter(c => c.state === 'продан').length;
+      const soldCerts = clubCerts.filter(c => c.state === 'продан');
+      const expiredCount = soldCerts.filter(c => c.isExpired).length;
 
       document.getElementById('statStock').textContent = stockCount;
-      document.getElementById('statSold').textContent = soldCount;
-      renderList();
+      document.getElementById('statSold').textContent = soldCerts.length;
+      document.getElementById('expiredCount').textContent = expiredCount;
+      if (currentTab !== 'sell') renderList();
     }
 
+    // Групування продажів одного клієнта у зв'язку
+    function renderSoldGrouped(filtered, canEdit, canRedeem) {
+      const groups = [];
+      const groupMap = new Map();
+
+      for (const c of filtered) {
+        const phoneNorm = normalizePhone380(c.clientPhone);
+        const nameNorm = String(c.clientName || '').trim().toLowerCase();
+        const soldShort = formatShortDate(c.soldAt);
+        const clientKey = phoneNorm || nameNorm;
+
+        const key = clientKey
+          ? `${clientKey}__${soldShort}__${String(c.promo || 'обычный')}`
+          : `single_${c.rowNum}`;
+
+        if (!groupMap.has(key)) {
+          const grp = {
+            clientName: c.clientName || '—',
+            clientPhone: phoneNorm || '—',
+            clientEmail: c.clientEmail || '',
+            soldShort: soldShort,
+            promo: c.promo || 'обычный',
+            items: []
+          };
+          groupMap.set(key, grp);
+          groups.push(grp);
+        }
+        groupMap.get(key).items.push(c);
+      }
+
+      return groups.map(grp => {
+        const hasExpired = grp.items.some(it => it.isExpired);
+        const isBundle = grp.items.length > 1;
+        const cardClass = hasExpired ? 'cert-card expired-card' : 'cert-card';
+
+        const headerHtml = isBundle ? `
+          <div class="cert-head">
+            <span class="cert-code">Клієнт: ${escapeHtml(grp.clientName)} · ${escapeHtml(grp.clientPhone)}</span>
+            <span class="badge badge-sold">${grp.items.length} шт.</span>
+          </div>
+          <div class="cert-meta">
+            ${grp.clientEmail ? `Email: ${escapeHtml(grp.clientEmail)}<br>` : ''}
+            Акція: <b>${escapeHtml(grp.promo)}</b> · Дата продажу: <b>${escapeHtml(grp.soldShort || '—')}</b>
+          </div>
+        ` : '';
+
+        const itemsHtml = grp.items.map(c => {
+          const expiredBadge = c.isExpired ? `<span class="badge badge-expired">Прострочений</span>` : '';
+          const redeemBtn = canRedeem
+            ? `<button class="btn btn-danger btn-sm" onclick="quickRedeem('${escapeHtml(c.code)}', '${escapeHtml(c.type)}')">Погасити</button>`
+            : '';
+          const editBtn = canEdit
+            ? `<button class="btn btn-warning btn-sm" onclick="openEditModal(${c.rowNum})">Редагувати</button>`
+            : '';
+
+          if (!isBundle) {
+            return `
+              <div class="cert-head">
+                <span class="cert-code">${escapeHtml(c.code)} <small style="color:var(--muted);font-weight:500;">(${escapeHtml(c.type)})</small></span>
+                <div class="badge-group">
+                  ${expiredBadge}
+                  <span class="badge badge-sold">${escapeHtml(c.state)}</span>
+                </div>
+              </div>
+              <div class="cert-meta">
+                Клієнт: <b>${escapeHtml(grp.clientName)}</b> · ${escapeHtml(grp.clientPhone)}<br>
+                ${c.clientEmail ? `Email: ${escapeHtml(c.clientEmail)}<br>` : ''}
+                Термін: <b>${escapeHtml(formatDateRange(c.soldAt, c.expiresAt))}</b> · Акція: ${escapeHtml(c.promo || 'обычный')} · Продажів: ${c.saleCount || 0}
+              </div>
+              ${(redeemBtn || editBtn) ? `<div class="cert-actions">${redeemBtn}${editBtn}</div>` : ''}
+            `;
+          }
+
+          return `
+            <div class="bundle-item">
+              <div class="bundle-item-head">
+                <span>Код: ${escapeHtml(c.code)} <small style="color:var(--muted);font-weight:500;">(${escapeHtml(c.type)})</small></span>
+                <div class="badge-group">
+                  ${expiredBadge}
+                  <span class="badge badge-sold">${escapeHtml(c.state)}</span>
+                </div>
+              </div>
+              <div class="cert-meta">
+                Термін: <b>${escapeHtml(formatDateRange(c.soldAt, c.expiresAt))}</b> · Продажів: ${c.saleCount || 0}
+              </div>
+              ${(redeemBtn || editBtn) ? `<div class="cert-actions">${redeemBtn}${editBtn}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `<div class="${cardClass}">${headerHtml}${itemsHtml}</div>`;
+      }).join('');
+    }
+
+    // Рендер списку "Продажі" або "Склад" із пошуком і фільтром прострочених
     function renderList() {
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const targetState = currentTab === 'stock' ? 'на складе' : 'продан';
+      const targetState = currentTab === 'sold' ? 'продан' : 'на складе';
+      const canEdit = currentUser && (currentUser.role === 'owner' || currentUser.role === 'franchisee');
+      const canRedeem = currentUser && currentUser.role !== 'cc';
 
       const filtered = certificates.filter(c => {
         if (c.club !== currentClub) return false;
         if (c.state !== targetState) return false;
+        if (targetState === 'продан') {
+          if (soldFilter === 'expired' && !c.isExpired) return false;
+          if (soldFilter === 'active' && c.isExpired) return false;
+        }
         if (!q) return true;
         return [c.code, c.clientName, c.clientPhone, c.clientEmail, c.type]
           .some(v => String(v || '').toLowerCase().includes(q));
@@ -461,56 +924,58 @@
 
       const container = document.getElementById('listContainer');
       if (!filtered.length) {
-        container.innerHTML = `<div class="empty">Сертификатов в разделе «${targetState}» не найдено</div>`;
+        const label = currentTab === 'sold' ? 'Продажі' : 'Склад';
+        container.innerHTML = `<div class="empty">Сертифікатів у розділі «${label}» не знайдено</div>`;
+        return;
+      }
+
+      if (targetState === 'продан') {
+        container.innerHTML = renderSoldGrouped(filtered, canEdit, canRedeem);
         return;
       }
 
       container.innerHTML = filtered.map(c => {
-        const badgeClass = c.state === 'на складе' ? 'badge-stock' : (c.state === 'продан' ? 'badge-sold' : 'badge-used');
+        const editBtn = canEdit
+          ? `<button class="btn btn-warning btn-sm" onclick="openEditModal(${c.rowNum})">Редагувати</button>`
+          : '';
+
         return `
           <div class="cert-card">
             <div class="cert-head">
               <span class="cert-code">${escapeHtml(c.code)} <small style="color:var(--muted);font-weight:500;">(${escapeHtml(c.type)})</small></span>
-              <span class="badge ${badgeClass}">${escapeHtml(c.state)}</span>
+              <span class="badge badge-stock">${escapeHtml(c.state)}</span>
             </div>
             <div class="cert-meta">
-              ${c.state === 'продан' ? `
-                Клиент: <b>${escapeHtml(c.clientName || '—')}</b> · ${escapeHtml(c.clientPhone || '—')}<br>
-                ${c.clientEmail ? `Email: ${escapeHtml(c.clientEmail)}<br>` : ''}
-                Продажа: ${escapeHtml(c.soldAt)} · Действует до: <b>${escapeHtml(c.expiresAt)}</b> · Акция: ${escapeHtml(c.promo || 'обычный')}<br>
-              ` : ''}
-              Продаж всего: ${c.saleCount || 0}
+              Продажів всього: ${c.saleCount || 0}
             </div>
-            ${c.state === 'продан' ? `
-              <div class="cert-actions">
-                <button class="btn btn-danger btn-sm" onclick="quickRedeem('${escapeHtml(c.code)}')">Погасить / Обнулить</button>
-              </div>
-            ` : ''}
+            ${editBtn ? `<div class="cert-actions">${editBtn}</div>` : ''}
           </div>
         `;
       }).join('');
     }
 
+    // Керування списком кодів при продажу
     function addSellCodeRow(val = '') {
       const wrap = document.getElementById('sellCodesList');
       const div = document.createElement('div');
       div.className = 'code-row';
       div.innerHTML = `
-        <input type="text" class="sell-code-input" value="${escapeHtml(val)}" placeholder="Код сертификата" />
+        <input type="text" class="sell-code-input" value="${escapeHtml(val)}" placeholder="Код сертифіката" />
         <button type="button" class="btn btn-secondary btn-sm" onclick="this.parentElement.remove()">✕</button>
       `;
       wrap.appendChild(div);
     }
 
+    // Сканування QR-коду через Telegram
     function scanQrCode(callback) {
       if (tg && typeof tg.showScanQrPopup === 'function') {
-        tg.showScanQrPopup({ text: 'Наведите камеру на QR-код сертификата' }, (text) => {
+        tg.showScanQrPopup({ text: 'Наведіть камеру на QR-код сертифіката' }, (text) => {
           if (tg.closeScanQrPopup) tg.closeScanQrPopup();
           callback(normalizeCode(text));
           return true;
         });
       } else {
-        const manual = prompt('QR-сканер Telegram доступен в приложении телефона. Введите код вручную:');
+        const manual = prompt('QR-сканер Telegram доступний у застосунку телефона. Введіть код вручну:');
         if (manual) callback(normalizeCode(manual));
       }
     }
@@ -525,7 +990,7 @@
         } else {
           addSellCodeRow(code);
         }
-        showToast(`Считан код: ${code}`);
+        showToast(`Зчитано код: ${code}`);
       });
     }
 
@@ -533,7 +998,7 @@
       scanQrCode((code) => {
         if (!code) return;
         document.getElementById('redeemCode').value = code;
-        showToast(`Считан код: ${code}`);
+        showToast(`Зчитано код: ${code}`);
       });
     }
 
@@ -541,10 +1006,104 @@
       scanQrCode((code) => {
         if (!code) return;
         document.getElementById('newCertCode').value = code;
-        showToast(`Считан код: ${code}`);
+        showToast(`Зчитано код: ${code}`);
       });
     }
 
+    function scanQrForSearch() {
+      scanQrCode((code) => {
+        if (!code) return;
+        const input = document.getElementById('searchInput');
+        input.value = code;
+        renderList();
+        showToast(`Пошук за кодом: ${code}`);
+      });
+    }
+
+    // Модальне вікно вибору між "физ" та "электр" при однаковому коді
+    function openChoiceModal(code, club, variants) {
+      document.getElementById('choiceTitle').textContent = `Код "${code}" (${CLUB_NAMES[club] || club})`;
+      const box = document.getElementById('choiceButtons');
+      box.innerHTML = variants.map(v => {
+        const typeLabel = v.type === 'физ' ? 'Фізичний (фіз)' : 'Електронний (електр)';
+        const details = v.state === 'продан'
+          ? `Статус: продан · Клієнт: ${v.clientName || '—'} · До: ${formatShortDate(v.expiresAt) || '—'}`
+          : `Статус: ${v.state}`;
+        return `
+          <button type="button" class="choice-btn" onclick="confirmTypeRedeem('${escapeHtml(code)}', '${escapeHtml(club)}', '${escapeHtml(v.type)}')">
+            <b>${typeLabel}</b><br>
+            <span style="color:var(--muted);">${escapeHtml(details)}</span>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('typeChoiceModal').classList.add('open');
+    }
+
+    function closeChoiceModal() {
+      document.getElementById('typeChoiceModal').classList.remove('open');
+    }
+
+    async function confirmTypeRedeem(code, club, targetType) {
+      if (isSubmitting) return;
+      closeChoiceModal();
+      setBusy(true, 'btnRedeemSubmit', 'Обробка...');
+      try {
+        const ok = await postAction({ action: 'redeem', club, code, targetType });
+        if (ok && document.getElementById('redeemCode').value.trim().toLowerCase() === code.toLowerCase()) {
+          document.getElementById('redeemCode').value = '';
+        }
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    // Модальне вікно редагування сертифіката (для Франчайзі та Повного доступу)
+    function openEditModal(rowNum) {
+      const cert = certificates.find(c => c.rowNum === rowNum);
+      if (!cert) return;
+
+      document.getElementById('editTitle').textContent = `Редагувати "${cert.code}" (${cert.type})`;
+      document.getElementById('editRowNum').value = cert.rowNum;
+      document.getElementById('editClub').value = cert.club;
+      document.getElementById('editState').value = cert.state === 'на складе' ? 'на складе' : 'продан';
+      document.getElementById('editSoldAt').value = cert.soldAt || '';
+      document.getElementById('editExpiresAt').value = cert.expiresAt || '';
+      document.getElementById('editPromo').value = cert.promo === '2/1' ? '2/1' : 'обычный';
+      document.getElementById('editClientName').value = cert.clientName || '';
+      document.getElementById('editClientPhone').value = normalizePhone380(cert.clientPhone);
+      document.getElementById('editClientEmail').value = cert.clientEmail || '';
+
+      document.getElementById('editModal').classList.add('open');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').classList.remove('open');
+    }
+
+    async function saveEditCert() {
+      if (isSubmitting) return;
+      const payload = {
+        action: 'edit_cert',
+        rowNum: Number(document.getElementById('editRowNum').value),
+        club: document.getElementById('editClub').value,
+        state: document.getElementById('editState').value,
+        soldAt: document.getElementById('editSoldAt').value.trim(),
+        expiresAt: document.getElementById('editExpiresAt').value.trim(),
+        promo: document.getElementById('editPromo').value,
+        clientName: document.getElementById('editClientName').value.trim(),
+        clientPhone: normalizePhone380(document.getElementById('editClientPhone').value),
+        clientEmail: document.getElementById('editClientEmail').value.trim()
+      };
+      setBusy(true, 'btnEditSave', 'Збереження...');
+      try {
+        const ok = await postAction(payload);
+        if (ok) closeEditModal();
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    // Відправка запитів на бекенд та обробка вибору типу сертифіката
     async function postAction(payload) {
       try {
         const res = await fetch(API_URL, {
@@ -554,77 +1113,107 @@
         });
         const data = await res.json();
         if (!data.ok) {
-          showToast(data.error || 'Ошибка операции', 'error');
+          if (data.needTypeChoice && data.variants) {
+            openChoiceModal(data.code, data.club, data.variants);
+            return false;
+          }
+          showToast(data.error || 'Помилка операції', 'error');
           return false;
         }
         showToast(data.message || 'Готово', 'ok');
         await loadData();
         return true;
       } catch (e) {
-        showToast('Ошибка отправки запроса', 'error');
+        showToast('Помилка відправки запиту', 'error');
         return false;
       }
     }
 
+    // Дії користувача із захистом від подвійного натискання
     async function submitSale() {
+      if (isSubmitting) return;
       const codes = Array.from(document.querySelectorAll('.sell-code-input'))
         .map(i => normalizeCode(i.value))
         .filter(Boolean);
       const promo = document.getElementById('sellPromo').value;
       const clientName = document.getElementById('clientName').value.trim();
-      const clientPhone = document.getElementById('clientPhone').value.trim();
+      const clientPhone = normalizePhone380(document.getElementById('clientPhone').value);
       const clientEmail = document.getElementById('clientEmail').value.trim();
 
       if (!codes.length) {
-        showToast('Добавьте хотя бы один код сертификата', 'error');
+        showToast('Додайте хоча б один код сертифіката', 'error');
         return;
       }
 
-      const ok = await postAction({
-        action: 'sell',
-        club: currentClub,
-        codes,
-        promo,
-        clientName,
-        clientPhone,
-        clientEmail
-      });
+      setBusy(true, 'btnSellSubmit', 'Проведення...');
+      try {
+        const ok = await postAction({
+          action: 'sell',
+          club: currentClub,
+          codes,
+          promo,
+          clientName,
+          clientPhone,
+          clientEmail
+        });
 
-      if (ok) {
-        document.getElementById('sellCodesList').innerHTML = '';
-        addSellCodeRow('');
-        document.getElementById('clientName').value = '';
-        document.getElementById('clientPhone').value = '';
-        document.getElementById('clientEmail').value = '';
+        if (ok) {
+          document.getElementById('sellCodesList').innerHTML = '';
+          addSellCodeRow('');
+          document.getElementById('clientName').value = '';
+          document.getElementById('clientPhone').value = '';
+          document.getElementById('clientEmail').value = '';
+        }
+      } finally {
+        setBusy(false);
       }
     }
 
     async function submitRedeem() {
+      if (isSubmitting) return;
       const code = normalizeCode(document.getElementById('redeemCode').value);
       if (!code) {
-        showToast('Введите или отсканируйте код сертификата', 'error');
+        showToast('Введіть або відскануйте код сертифіката', 'error');
         return;
       }
-      const ok = await postAction({ action: 'redeem', club: currentClub, code });
-      if (ok) document.getElementById('redeemCode').value = '';
+      setBusy(true, 'btnRedeemSubmit', 'Обробка...');
+      try {
+        const ok = await postAction({ action: 'redeem', club: currentClub, code });
+        if (ok) document.getElementById('redeemCode').value = '';
+      } finally {
+        setBusy(false);
+      }
     }
 
-    async function quickRedeem(code) {
-      if (!confirm(`Погасить и обнулить сертификат ${code}?`)) return;
-      await postAction({ action: 'redeem', club: currentClub, code });
+    async function quickRedeem(code, certType) {
+      if (isSubmitting) return;
+      if (!confirm(`Погасити/анулювати сертифікат ${code} (${certType})?`)) return;
+      setBusy(true);
+      try {
+        await postAction({ action: 'redeem', club: currentClub, code, targetType: certType });
+      } finally {
+        setBusy(false);
+      }
     }
 
     async function submitAddStock() {
+      if (isSubmitting) return;
       const code = normalizeCode(document.getElementById('newCertCode').value);
       const type = document.getElementById('newCertType').value;
       if (!code) {
-        showToast('Введите код сертификата', 'error');
+        showToast('Введіть код сертифіката', 'error');
         return;
       }
-      const ok = await postAction({ action: 'add_stock', club: currentClub, code, type });
-      if (ok) document.getElementById('newCertCode').value = '';
+      setBusy(true, 'btnAddStockSubmit', 'Додавання...');
+      try {
+        const ok = await postAction({ action: 'add_stock', club: currentClub, code, type });
+        if (ok) document.getElementById('newCertCode').value = '';
+      } finally {
+        setBusy(false);
+      }
     }
 
+    // Екранування HTML-символів
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
